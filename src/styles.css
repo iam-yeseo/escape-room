@@ -1,0 +1,323 @@
+/* The page under the game: its type, colours and the few parts the front page is
+   built from (the title bar, cards, buttons and the bar pinned to the bottom).
+   The game's own styles are in escape/escape.css and escape/house/house.css.
+
+   Tmoney RoundWind has two weights: 600 and below render Regular, 700–800 render
+   ExtraBold. The rest of the stack shows while it loads. */
+@import "./tmoney.css";
+:root {
+  --app-width: 560px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  font-family:
+    "TmoneyRoundWind",
+    "Pretendard Variable",
+    Pretendard,
+    -apple-system,
+    BlinkMacSystemFont,
+    system-ui,
+    sans-serif;
+  color: #3a3340;
+  background: #f4efe8;
+  font-synthesis: none;
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Korean breaks between words, never inside one; a single word longer than
+     its line (a long nickname) still wraps instead of spilling out. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  /* No last line left with a single word; titles spread evenly instead. */
+  text-wrap: pretty;
+  --cream: #fff9ee;
+  --text: #3a3340;
+  --muted: #6b6272;
+  --coral: #f47c66;
+  --card-shadow: 0 6px 24px rgba(120, 90, 60, 0.06);
+  /* Shared scale: every card title, control and corner reads from here. */
+  --fs-small: 13px;
+  --fs-body: 14px;
+  --fs-card-title: 16px;
+  --fs-sheet-title: 18px;
+  --radius-card: 24px;
+  --radius-button: 20px;
+  --radius-input: 16px;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scrollbar-gutter: stable;
+  /* Phones must not pull the page away from the top (rubber-band) and show
+     the page colour above it. */
+  overscroll-behavior-y: none;
+}
+dialog {
+  overscroll-behavior: contain;
+}
+body {
+  margin: 0;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+button:disabled {
+  cursor: default;
+}
+button,
+a,
+input,
+textarea {
+  touch-action: manipulation;
+}
+button {
+  border: 0;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #7556c4;
+  outline-offset: 4px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+button svg {
+  flex-shrink: 0;
+}
+
+/* The front page's column. */
+.app-shell {
+  position: relative;
+  /* Phones use the full width; wider screens keep the 560px column. */
+  width: 100%;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--cream);
+  overflow: hidden;
+  /* clip keeps the rounded column without making it a scroll container, so
+     sticky headers inside follow the page scroll. flow-root keeps what hidden
+     also gave: children's margins do not collapse out of the shell. */
+  overflow: clip;
+  display: flow-root;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+/* On phones with a top inset, leave the status bar edge clear of the title.
+   Keep the 8px gap before the first card in the slot, outside the grid. */
+.game-toolbar-slot {
+  --bar-inset: env(safe-area-inset-top);
+  --bar-top: calc(var(--bar-inset) + clamp(10px, var(--bar-inset), 26px));
+  position: relative;
+  z-index: 20;
+  height: calc(var(--bar-top) + 58px);
+}
+.game-toolbar {
+  position: fixed;
+  inset: 0 0 auto;
+  height: calc(var(--bar-top) + 50px);
+  padding: var(--bar-top) 12px 10px;
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr) 86px;
+  align-items: center;
+  gap: 0;
+}
+.game-toolbar h1 {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  text-align: center;
+  white-space: nowrap;
+}
+.game-toolbar > :last-child {
+  justify-self: end;
+}
+.card {
+  background: #fff;
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+}
+.screen-body {
+  padding: 0 16px;
+}
+.mint {
+  background: #e3f6ee;
+  color: #2e8c6e;
+}
+.lavender {
+  background: #eee8fc;
+  color: #7556c4;
+}
+.primary-button,
+.secondary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 56px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: #f47c66;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(244, 124, 102, 0.3);
+  transition:
+    background-color 0.15s,
+    transform 0.15s;
+}
+.primary-button:disabled {
+  color: #ada4b3;
+  background: #f1ece6;
+  box-shadow: none;
+}
+/* Secondary actions are lavender, not coral: coral next to the coral primary
+   reads as "cancel/danger". */
+.secondary-button {
+  background: #eee8fc;
+  color: #6a4fb8;
+  box-shadow: none;
+  font-size: 15px;
+}
+.secondary-button:disabled {
+  color: #ada4b3;
+  background: #f1ece6;
+}
+/* On phones the page behind the status bar is the cream of the front page. */
+@media (max-width: 599px) {
+  :root {
+    background: #fff9ee;
+  }
+  body {
+    overscroll-behavior-y: none;
+  }
+}
+@media (min-width: 600px) {
+  .app-shell {
+    max-width: var(--app-width);
+    margin: 32px auto;
+    min-height: calc(100dvh - 64px);
+    border-radius: 28px;
+    box-shadow: 0 8px 32px rgba(120, 90, 60, 0.1);
+  }
+}
+@media (max-width: 360px) {
+  .game-toolbar {
+    grid-template-columns: 55px minmax(0, 1fr) 70px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .game-toolbar h1 {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Pointer feedback (motion.ts). */
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: clip;
+  pointer-events: none;
+}
+.fx-touch-effect {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+}
+.fx-touch-effect[popover] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+}
+.fx-touch-effect::backdrop {
+  background: transparent;
+  pointer-events: none;
+}
+.fx-touch-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #FF8E7A;
+  background: transparent;
+}
+.fx-touch-dot {
+  position: absolute;
+  left: 19px;
+  top: 19px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* The small labels on a cover. */
+.tab-chip { display: inline-flex; flex: none; align-items: center; height: 24px; padding: 0 9px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.tab-chip.lavender { background: #eee8fc; color: #7556c4; }
+.tab-chip.mint { background: #e3f6ee; color: #256f55; }
+
+/* The button that begins an episode never scrolls away. */
+.bottom-bar {
+  position: fixed; z-index: 9; right: 0; bottom: 0; left: 0; width: min(100%, var(--app-width)); margin: 0 auto;
+  padding: 14px 16px max(26px, env(safe-area-inset-bottom));
+  border-radius: 24px 24px 0 0; background: var(--cream); box-shadow: 0 -6px 24px rgba(120, 90, 60, .08);
+}
+.bottom-bar-actions { display: flex; gap: 10px; }
+.bottom-bar-actions > button { flex: 1; min-width: 0; padding: 0 12px; }
+.bottom-bar-actions > .secondary-button { flex: 0 0 104px; padding: 0 8px; font-size: 14px; }
+/* A button that is waiting stays readable. */
+.bottom-bar-actions > .primary-button:disabled { color: var(--muted); }
+@media (max-width: 350px) {
+  .bottom-bar-actions > .secondary-button { flex-basis: 84px; }
+}
+
+/* An episode's cover: its picture with small labels on it, its name and a line or two. */
+.cover-card { position: relative; overflow: hidden; padding: 0; }
+.cover-picture { position: relative; background: #f3eee8; }
+.cover-picture > :is(img, svg) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cover-picture > .tab-chip { position: absolute; top: 14px; box-shadow: 0 2px 8px rgba(58, 51, 64, .14); }
+.cover-picture > .tab-chip.left { left: 14px; }
+.cover-picture > .tab-chip.right { right: 14px; }
+.cover-body { padding: 17px 18px; }
+
+/* The front page's settings, one row each. */
+.setting-list { padding: 4px 16px; }
+.setting-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 6px 0; border-radius: 0; background: none; color: inherit; text-align: left; }
+.setting-row + .setting-row { border-top: 1px solid #f3eee8; }
+.setting-row strong { flex: none; margin-right: auto; font-size: 14px; font-weight: 800; }
+.setting-row span { min-width: 0; overflow: hidden; color: #6b6272; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.setting-row svg { flex: none; color: #6b6272; }
+.setting-row:disabled strong { color: #6b6272; }
+.setting-row:disabled svg { display: none; }
