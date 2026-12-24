@@ -6,7 +6,7 @@
 
 로그인 없이 누구나 하는 방탈출 사이트입니다. 맨 위 주소(`/`)가 곧 게임이고, 서버는 `/api/escape`와 `/api/health`만 받습니다. 실행·배포·운영 방법은 [`README.md`](README.md)에 있습니다.
 
-같은 게임이 로그인하는 아케이드 저장소에도 들어 있습니다. 게임이 처음 만들어진 곳이 거기이고, 이 저장소는 거기서 공개판만 떼어 온 것입니다(2026-12-24). 이야기·퍼즐·그림은 두 곳이 같고, 껍데기와 서버 입구만 다릅니다.
+같은 게임이 로그인하는 아케이드 저장소에도 들어 있습니다. 게임이 처음 만들어진 곳이 거기이고, 이 저장소는 거기서 공개판만 떼어 온 체험판입니다(2026-12-24). 떼어 온 날의 이야기·퍼즐·그림은 두 곳이 같고, 껍데기와 서버 입구만 다릅니다.
 
 ## 쓰지 않는 이름
 
@@ -19,13 +19,18 @@
 - 아케이드에서 파일을 가져올 때 주석과 테스트 이름에 섞여 오기 쉽습니다. 가져온 뒤에는 `npm test`를 돌립니다.
 - 아케이드에서 쓰는 세 등장인물의 이름도 가져오지 않습니다. 이 사이트의 세 사람은 하린·준호·다온입니다(`worker/escape.ts`의 `CAST`).
 
-## 아케이드 저장소와 함께 바꾸는 것
+## 아케이드 저장소와의 관계
 
-게임 내용을 고치면 두 저장소에 똑같이 반영합니다. 한쪽만 고치면 두 판이 서로 다른 게임이 됩니다.
+이 저장소는 체험판이라 손볼 일이 거의 없고, 아케이드와 맞춰 두지 않습니다(2026-12-24 사용자 결정).
+
+- 아케이드에서 게임이 바뀌어도 여기로 따라 옮기지 않습니다. 사용자가 가져오라고 할 때만 가져옵니다.
+- 여기서 고친 것을 아케이드 저장소에 옮기지 않습니다. 아케이드에도 있을 법한 문제를 찾았으면 사용자에게 알리기만 합니다.
+
+가져오기로 했을 때는 아래 표를 봅니다. 떼어 온 날을 기준으로 적은 것이라, 그 뒤 아케이드 쪽이 달라졌을 수 있습니다.
 
 | | 파일 |
 | --- | --- |
-| 두 저장소가 같은 것. 고치면 다른 쪽에도 그대로 옮긴다 | `src/escape/house/`의 편마다 장면·대사·지도(`ep01.ts`~`ep10.ts`, `Episode1.tsx`~`Episode10.tsx`, 방과 장치 부품), `src/escape/`의 `Icon.tsx`·`Timer.tsx`·`audio.ts`·`pictures.ts`, `shared/case.ts`, `shared/puzzles/`, `shared/season.ts`(맨 위 주석 한 줄만 다르다), `worker/cases/`, `worker/case.ts`, `worker/escape-pace.ts`, `public/escape/`(아케이드의 게임 목록에 쓰는 `tile.webp`만 여기 없다), `public/fonts/`(이 게임이 쓰는 글꼴 파일 14개만 있다), `tests/escape-solutions.ts`, `tests/escape-rooms.test.ts` |
+| 떼어 온 날 두 저장소가 같았던 것. 아케이드 쪽 파일을 그대로 가져와도 된다 | `src/escape/house/`의 편마다 장면·대사·지도(`ep01.ts`~`ep10.ts`, `Episode1.tsx`~`Episode10.tsx`, 방과 장치 부품), `src/escape/`의 `Icon.tsx`·`Timer.tsx`·`audio.ts`·`pictures.ts`, `shared/case.ts`, `shared/puzzles/`, `shared/season.ts`(맨 위 주석 한 줄만 다르다), `worker/cases/`, `worker/case.ts`, `worker/escape-pace.ts`, `public/escape/`(아케이드의 게임 목록에 쓰는 `tile.webp`만 여기 없다), `public/fonts/`(이 게임이 쓰는 글꼴 파일 14개만 있다), `tests/escape-solutions.ts`, `tests/escape-rooms.test.ts` |
 | 이 저장소에 맞게 고쳐 쓴 것. 아케이드 쪽 파일로 덮어쓰지 않는다 | 껍데기: `src/main.tsx`, `src/styles.css`, `src/motion.ts`, `src/escape/`의 `EscapeGame.tsx`·`Panels.tsx`·`Entrance.tsx`·`Loading.tsx`·`save.ts`·`request.ts`·`escape.css`, `src/escape/house/`의 `House.tsx`·`house.css`. 서버: `worker/index.ts`, `worker/escape.ts`, `worker/escape-guest.ts`, `worker/crypto.ts`, `shared/escape.ts`, `migrations/`. 그 밖의 테스트와 설정 |
 
 아케이드와 다른 점은 이렇습니다. 계정·골드·운영자·아케이드로 돌아가는 길이 없고, 손님 한 종류만 있습니다. 주소는 `/`와 `/api/escape`이고, 표는 `runs`·`bests`·`start_limits`·`switches` 넷입니다.
@@ -36,7 +41,7 @@
 
 ## 게임 글의 원본
 
-대사·수첩·힌트·결말 같은 게임 글의 원본은 운영 스프레드시트의 "방탈출" 탭입니다. 글을 바꿀 때는 시트를 먼저 고치고 코드를 시트에 맞춥니다. 시트의 주소는 아케이드 저장소의 작업 규칙 문서에 있고, 여기에는 적지 않습니다.
+대사·수첩·힌트·결말 같은 게임 글은 아케이드의 운영 스프레드시트 "방탈출" 탭에서 온 것입니다(2026-12-24 기준). 그 시트는 아케이드의 원본이므로, 여기서만 글을 바꿀 때는 시트를 고치지 않습니다. 시트의 주소는 아케이드 저장소의 작업 규칙 문서에 있고, 여기에는 적지 않습니다.
 
 - 탭의 모양: 편·유형·상황·말하는 이·내용. 2행이 헤더이고, 편과 유형은 묶음의 첫 행에만 적혀 있습니다. `{si}`·`{min}`·`{ye}`는 세 등장인물의 이름 자리, ` / `는 줄바꿈입니다.
 - 코드에서 쓰는 곳: `shared/season.ts`(제목·소개·문에 뜨는 시각과 장소), `src/escape/house/ep01.ts`~`ep10.ts`(대사·수첩), `worker/cases/101.ts`~`110.ts`(고백·힌트·보여 주기 반응·틀렸을 때), `src/escape/house/Episode1.tsx`~`Episode10.tsx`(결말 화면·목표·가방 물건 이름), 장치에 적힌 글은 `shared/case.ts`의 `form`(2편)과 `shared/puzzles/`(4~10편).
@@ -51,7 +56,6 @@ Claude와 Codex가 번갈아 작업합니다. 빠지는 부분이 없도록, 코
 - 본문에는 **바뀐 것**(무엇을 왜, 어느 파일·화면인지. 스프레드시트·원격 DB·Cloudflare 설정처럼 저장소 밖에서 바꾼 것도 포함), **확인**(돌린 테스트와 결과, 돌리지 않은 것), **남은 일·주의**(다음 작업자가 이어서 할 것)를 적습니다.
 - 지난 항목은 고치지 않고, 틀린 내용은 새 항목에서 바로잡습니다.
 - 바뀐 것이 없는 작업(질문 답변, 조사)은 적지 않습니다.
-- 게임 내용을 고쳤으면 아케이드 저장소에도 옮겼는지, 아직이면 무엇이 남았는지를 "남은 일·주의"에 적습니다.
 
 ## 브랜치 이름
 
