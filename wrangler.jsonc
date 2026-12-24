@@ -13,8 +13,8 @@
     {
       "binding": "DB",
       "database_name": "escape-room",
-      // Put the id that `npx wrangler d1 create escape-room` prints here. See "배포" in README.md.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // The id `npx wrangler d1 create escape-room` printed. It is not a secret. See "배포" in README.md.
+      "database_id": "faf8bd71-17b8-4975-9b23-be94e60b3cba",
       "migrations_dir": "migrations"
     }
   ],

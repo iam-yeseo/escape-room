@@ -2,6 +2,33 @@
 
 이 저장소에서 일하는 모든 작업자(Claude, Codex, 사람)가 함께 쓰는 기록입니다. 번갈아 작업해도 빠지는 부분이 없도록, **무엇을 언제 바꿨는지**를 여기에 남깁니다. 최신 항목이 위입니다. 규칙의 원본은 `CLAUDE.md`의 "작업 로그" 절입니다.
 
+## 2026-12-24 11:47 KST · Claude · claude/d1-database-id
+
+**바뀐 것** (Cloudflare 자동 배포가 실패해서, 앞 항목이 남겨 둔 첫 배포 준비를 마쳤다)
+
+- 증상: `main`을 Cloudflare에 연결한 뒤 첫 자동 배포가 `npx wrangler deploy`에서 `D1 binding 'DB' references database '00000000-…' which was not found`(10181)로 멈췄다. 빌드와 그림·소리 올리기까지는 됐다. `wrangler.jsonc`의 `database_id`가 0으로 채운 자리 표시 값이었고, 계정에 `escape-room`이라는 D1도 아직 없었다.
+- 저장소 밖, Cloudflare 계정에서 한 일(README "배포"의 2·4·5번):
+  - D1 `escape-room`을 만들었다. 위치는 APAC, ID는 `faf8bd71-17b8-4975-9b23-be94e60b3cba`.
+  - `wrangler d1 migrations apply DB --remote`로 `0001_initial.sql`을 적용했다. 표 넷이 생겼고 `switches`의 `new_games`는 1이다.
+  - Worker `escape-room`에 비밀값 `GUEST_COOKIE_SECRET`을 넣었다. 그 전에는 비밀값이 하나도 없었다. `openssl rand -hex 32`의 출력을 화면에 찍지 않고 바로 넘겼으므로 값은 Cloudflare에만 있다.
+  - 고친 설정을 Cloudflare가 받는지 보려고 `wrangler versions upload`를 한 번 했다. 서비스되지 않는 버전 하나(`2c5ab2a1-…`)가 Worker에 남아 있다. 지워야 할 것은 아니다.
+- 저장소: `wrangler.jsonc`의 `database_id`를 위 ID로 바꿨다(README 3번). `README.md` "배포"에는 이 계정에서 2~5번을 마쳤다는 것과, 계정에 없는 ID가 적혀 있을 때 나는 오류를 적었다.
+
+**확인**
+
+- `npm run check`: 타입 검사, 단위 테스트 99개(이름 검사 포함), 빌드 통과.
+- `wrangler versions upload` 통과. 실패했던 것과 같은 API(`/workers/scripts/escape-room/versions`)이고, 올라간 버전에 `DB`(새 D1)·`ASSETS`·`GUEST_COOKIE_SECRET`이 묶여 있는 것을 API로 봤다.
+- 원격 D1을 조회해 표와 `d1_migrations`의 `0001_initial.sql` 기록을 봤다.
+- 브라우저 테스트는 `site.spec.ts`와 `escape-server.spec.ts`만 돌렸다(7개 통과). 화면과 서버 코드는 바꾸지 않아 전체는 돌리지 않았다.
+- 돌리지 않은 것: 실제 배포, 배포된 주소의 `/api/health`.
+
+**남은 일·주의**
+
+- 이 브랜치가 `main`에 들어가야 자동 배포가 다시 돈다. 배포가 끝나면 주소 뒤에 `/api/health`를 붙여 `{"ok":true}`인지 본다.
+- 지금 Worker에는 대시보드가 저장소를 연결할 때 만든 기본 예제가 떠 있고, workers.dev 주소는 꺼져 있다. 설정에 `workers_dev`와 `routes`를 적지 않았으므로 `wrangler deploy`가 workers.dev 주소를 켜는 것이 기본 동작이다. 배포 뒤에 주소가 열리는지 확인한다.
+- 비밀값을 다시 넣으면 그때까지의 쿠키가 모두 무효가 된다(README "운영"). 값이 새어 나갔을 때만 바꾼다.
+- 글꼴 약관 확인은 앞 항목에 적은 그대로 남아 있다. 사이트가 열리기 전에 볼 일이다.
+
 ## 2026-12-24 11:34 KST · Claude · main
 
 **바뀐 것** (문서만. 이 저장소를 아케이드와 맞춰 두지 않기로 했다)

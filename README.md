@@ -61,7 +61,7 @@ GitHub에서는 PR과 `main`에 올라온 변경마다 같은 검사가 돕니�
 
 ## 배포
 
-배포에 필요한 것은 D1 데이터베이스 하나와 비밀값 하나입니다. 아래는 처음 한 번 하는 순서입니다.
+배포에 필요한 것은 D1 데이터베이스 하나와 비밀값 하나입니다. 아래는 처음 한 번 하는 순서입니다. 이 사이트의 계정에서는 2~5번을 이미 마쳤고(2026-12-24), `wrangler.jsonc`에는 그 데이터베이스의 ID가 적혀 있습니다. 다른 계정에 올릴 때만 처음부터 따라 합니다.
 
 1. Cloudflare에 로그인합니다.
 
@@ -75,7 +75,7 @@ GitHub에서는 PR과 `main`에 올라온 변경마다 같은 검사가 돕니�
    npx wrangler d1 create escape-room
    ```
 
-3. 출력된 `database_id`를 `wrangler.jsonc`의 `database_id`(지금은 0으로 채운 자리 표시 값)와 바꾸고 커밋합니다. 이 ID는 비밀이 아닙니다. 다른 이름으로 만들었다면 `database_name`도 함께 바꿉니다. ID를 바꾸면 로컬 D1도 새 파일로 시작하므로, 로컬에서는 `npm run db:migrate`를 한 번 더 실행합니다.
+3. 출력된 `database_id`를 `wrangler.jsonc`의 `database_id`와 바꾸고 커밋합니다. 이 ID는 비밀이 아닙니다. 계정에 없는 ID가 적혀 있으면 배포가 `D1 binding 'DB' references database ... which was not found`(10181)로 실패합니다. 다른 이름으로 만들었다면 `database_name`도 함께 바꿉니다. ID를 바꾸면 로컬 D1도 새 파일로 시작하므로, 로컬에서는 `npm run db:migrate`를 한 번 더 실행합니다.
 
 4. 표를 만듭니다. 배포는 표를 만들지 않으므로, 처음 한 번과 `migrations/`가 바뀔 때마다 실행합니다.
 
